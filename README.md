@@ -34,7 +34,7 @@ run = client.actor("rel8ble/eu-ecolabel-products-scraper").call(run_input={
     "validOnly": True,
     "maxResults": 200,
 })
-for r in client.dataset(run["defaultDatasetId"]).iterate_items():
+for r in client.dataset(run.default_dataset_id).iterate_items():
     print(r["licenceHolder"], r["licenceNumber"], r["productName"], r["expiresOn"], r["ean13"])
 ```
 

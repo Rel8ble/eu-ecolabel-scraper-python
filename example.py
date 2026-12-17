@@ -30,7 +30,7 @@ def fetch(token, groups, holder_countries, sold_in, text, max_results):
     if text:
         run_input["searchText"] = text
     run = client.actor("rel8ble/eu-ecolabel-products-scraper").call(run_input=run_input)
-    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    return list(client.dataset(run.default_dataset_id).iterate_items())
 
 
 def shortlist(rows, sold_in=None):
